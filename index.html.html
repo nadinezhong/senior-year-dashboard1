@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nadine's Senior Year</title>
+<style>
+  :root{
+    --purple:#5b21b6;
+    --purple-2:#6d28d9;
+    --lav:#efe2ff;
+    --lav2:#f8f2ff;
+    --line:#e7d7fb;
+    --text:#111;
+    --muted:#6b6478;
+    --green-bg:#dff0d9;
+    --gray:#eeeeee;
+    --shadow:0 10px 30px rgba(91,33,182,.05);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+    background:#fff;
+    color:var(--text);
+    font-size:14px;
+  }
+  .app{display:flex;min-height:100vh}
+
+  /* ── SIDEBAR ── */
+  .sidebar{
+    width:248px;min-width:248px;
+    border-right:1px solid #e5e0ec;
+    background:#fff;
+    padding:38px 0 24px;
+    position:fixed;height:100vh;overflow:auto;
+  }
+  .brand{
+    color:var(--purple);
+    font-size:13px;
+    letter-spacing:.28em;
+    font-weight:600;
+    margin:0 0 36px 22px;
+    white-space:nowrap;
+    text-transform:uppercase;
+  }
+  .nav button{
+    display:block;width:100%;border:0;background:transparent;
+    text-align:left;padding:11px 22px;
+    border-left:3px solid transparent;
+    color:#444;font-size:14.5px;cursor:pointer;transition:all .14s;
+  }
+  .nav button.active{
+    background:#f4ecff;
+    border-left-color:var(--purple);
+    color:var(--purple);font-weight:600;
+  }
+  .nav button:hover:not(.active){background:#fbf7ff;color:var(--purple)}
+
+  /* ── MAIN ── */
+  .main{margin-left:248px;width:calc(100% - 248px);padding:22px 32px 40px}
+
+  /* ── TOPBAR ── */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:flex-start;
+    margin-bottom:20px;
+  }
+  .home-main-title{
+    color:var(--purple);
+    font-size:19px;
+    letter-spacing:.28em;
+    font-weight:400;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  #pageTitle{font-size:22px;font-weight:700;color:var(--text);margin:0;display:none}
+  .date-pill{text-align:right;line-height:1.7;font-size:13.5px}
+  .date-greet{color:var(--purple);font-size:13px;font-weight:600}
+
+  /* ── SECTIONS ── */
+  .section{display:none}.section.active{display:block}
+
+  /* ── SHARED CARD / TABLE STYLES (original) ── */
+  .card,.home-card,.table-wrap{
+    border:1px solid var(--line);border-radius:8px;
+    background:#fff;overflow:hidden;
+  }
+  .card{padding:18px;overflow:visible}
+  .card-title-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px 10px;
+  }
+  h2,.card-title-row h2,.section-head h2{
+    margin:0;color:var(--purple);text-transform:uppercase;
+    letter-spacing:.08em;font-size:12px;font-weight:700;
+  }
+  .helper{color:var(--muted);font-size:12px;line-height:1.45}
+
+  /* ── SNAPSHOT ── */
+  .snapshot{
+    display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.45fr;
+    border:1px solid var(--line);border-radius:8px;
+    background:linear-gradient(180deg,#fff,#fdfaff);
+    overflow:hidden;margin-bottom:16px;
+  }
+  .snapshot::before{
+    content:"Senior Year Snapshot";grid-column:1/-1;
+    color:var(--purple);text-transform:uppercase;
+    letter-spacing:.12em;font-size:12px;font-weight:700;
+    padding:16px 18px 4px;
+  }
+  .snapshot-item{
+    border-right:1px solid var(--line);
+    text-align:center;padding:18px 14px 24px;
+  }
+  .snapshot-item:last-child{border-right:0}
+  .snapshot-value{color:var(--purple);font-size:29px;font-weight:400;margin-bottom:6px}
+  .snapshot-label{color:#111;font-size:13px;line-height:1.45;max-width:130px;margin:0 auto}
+  .calendar-snapshot{text-align:left;padding-left:28px}
+  .calendar-snapshot-title{text-transform:uppercase;color:var(--purple);letter-spacing:.08em;font-size:12px;font-weight:700;margin-bottom:10px}
+  .calendar-snapshot .snapshot-label{margin:0;max-width:210px;text-align:left}
+  .calendar-snapshot-btn{
+    display:inline-flex;color:var(--purple);border:1px solid var(--purple);
+    border-radius:5px;padding:8px 22px;text-decoration:none;font-size:13px;
+    margin-top:12px;background:#fff;cursor:pointer;transition:all .14s;
+  }
+  .calendar-snapshot-btn:hover{background:var(--purple);color:#fff}
+
+  /* ── HOME GRIDS ── */
+  .home-top-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px}
+  .home-bottom-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;margin-bottom:14px}
+
+  /* ── BUTTONS ── */
+  .btn{
+    background:var(--purple);color:white;
+    border:1px solid var(--purple);border-radius:6px;
+    padding:9px 14px;cursor:pointer;font-weight:500;
+    text-decoration:none;display:inline-flex;align-items:center;
+    justify-content:center;font-size:13px;transition:all .14s;
+    font-family:inherit;
+  }
+  .btn:hover{background:var(--purple-2);border-color:var(--purple-2)}
+  .btn.secondary{background:#fff;color:var(--purple)}
+  .btn.secondary:hover{background:var(--lav)}
+  .btn.danger{background:#fff;color:#b91c1c;border-color:#fecaca}
+  .btn.danger:hover{background:#fff5f5}
+  .btn.small{padding:5px 10px;font-size:12px}
+  .text-link{
+    border:0;background:transparent;color:var(--purple);
+    cursor:pointer;font-size:13px;padding:0;text-decoration:none;
+    font-family:inherit;
+  }
+  .text-link:hover{text-decoration:underline}
+  .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+  /* ── TABLE ── */
+  table{width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid var(--line);padding:10px 10px;text-align:left;font-size:13px}
+  th{color:var(--purple);text-transform:uppercase;font-size:10px;letter-spacing:.06em;background:#fff;font-weight:700}
+  tr:last-child td{border-bottom:0}
+  tr:hover td{background:var(--lav2)}
+
+  /* ── BADGES ── */
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:600}
+  .in-progress,.in-progress-badge{background:#e8d9fb;color:#2c174f}
+  .completed,.submitted,.graded{background:#dff0d9;color:#225a1f}
+  .not-started,.not-started-badge{background:#eee;color:#111}
+  .high{background:#ffe4e6;color:#9f1239}
+  .medium{background:#fef3c7;color:#92400e}
+  .low{background:#dcfce7;color:#166534}
+  .interested,.draft,.school,.personal,.other{background:#f5f0ff;color:#5b21b6}
+  .networking,.applied,.recruiting,.deadline{background:#eff6ff;color:#1d4ed8}
+  .interviewing{background:#fef3c7;color:#92400e}
+  .offer{background:#dcfce7;color:#166534}
+  .rejected{background:#fee2e2;color:#991b1b}
+
+  /* ── TASKS ── */
+  input[type="checkbox"]{width:16px;height:16px;accent-color:var(--purple);cursor:pointer}
+  .task-line{display:flex;align-items:center;gap:12px;padding:8px 0;font-size:13px;border-bottom:1px solid #f5f0ff}
+  .task-line:last-of-type{border-bottom:0}
+  .task-line label{flex:1;cursor:pointer}
+  .task-line.done label{text-decoration:line-through;color:var(--muted)}
+  #homeDailyTasks{padding:6px 18px 14px}
+  .add-task-link{margin-top:8px;display:inline-block}
+
+  /* ── DEADLINES ── */
+  #homeDeadlines{padding:6px 18px 12px}
+  .deadline-row{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid #f5f0ff}
+  .deadline-row:last-of-type{border-bottom:0}
+  .date-bubble{
+    width:46px;height:46px;border-radius:999px;
+    background:#eee1ff;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;line-height:1.05;
+  }
+  .date-bubble span:first-child{font-size:9px;text-transform:uppercase;color:var(--muted)}
+  .date-bubble span:last-child{font-size:18px;font-weight:600;color:var(--purple)}
+  .deadline-title{font-size:13px;font-weight:500}
+  .deadline-meta{font-size:12px;color:var(--purple);margin-top:2px}
+
+  /* ── THIS WEEK ── */
+  .week-list{padding:14px 18px}
+  .week-row{display:grid;grid-template-columns:58px 1fr auto;padding:8px 0;font-size:13px;border-bottom:1px solid #f5f0ff;align-items:center}
+  .week-row:last-child{border-bottom:0}
+  .week-row .day{color:var(--purple);font-weight:700;text-transform:uppercase;font-size:12px}
+
+  /* ── HOME TODO ── */
+  .home-todo-columns{display:grid;grid-template-columns:1fr 1fr}
+  .home-todo-columns>div{padding:0 18px 14px}
+  .home-todo-columns>div:first-child{border-right:1px solid var(--line)}
+  .home-todo-columns h3{color:var(--purple);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px;font-weight:700}
+
+  /* ── TICKET / BUCKET PREVIEW ── */
+  .ticket-row{display:flex;gap:14px;overflow-x:auto;padding:12px 18px 14px}
+  .ticket-row::-webkit-scrollbar{height:5px}
+  .ticket-row::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px}
+  .mini-ticket{
+    min-width:160px;min-height:70px;border:1px solid #e5d5fb;
+    border-radius:10px;background:#efe0ff;padding:14px 13px 12px;
+    font-size:13px;position:relative;transform:rotate(-1deg);flex-shrink:0;
+    display:flex;align-items:flex-start;gap:8px;
+  }
+  .mini-ticket:nth-child(even){background:#fff;transform:rotate(1deg)}
+  .mini-ticket::before{
+    content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+    width:44px;height:11px;background:#b995e7;opacity:.75;border-radius:2px;
+  }
+  .mini-ticket input{margin-top:1px}
+
+  /* ── SECTION HEADER ── */
+  .section-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px}
+  .center-link{text-align:center;border-top:1px solid var(--line);padding:10px}
+
+  /* ── TODO PAGE ── */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .todo-panel{border:1px solid var(--line);border-radius:8px;padding:18px}
+  .todo-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .todo-panel-head h2{margin:0}
+  .todo-card{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f5f0ff;align-items:flex-start}
+  .todo-card:last-child{border-bottom:0}
+  .todo-title{font-size:13.5px;font-weight:500;margin-bottom:3px}
+  .todo-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+
+  /* ── TRASH PANEL ── */
+  .trash-panel{margin-top:24px;border:1px dashed #d6c3f7;border-radius:12px;padding:18px;background:#fbf8ff}
+
+  /* ── CLASSES ── */
+  .divider{height:1px;background:var(--line);margin:22px 0}
+  .progress-bar{height:8px;background:#f1f1f2;border-radius:999px;overflow:hidden;margin:8px 0 14px}
+  .progress-fill{height:100%;background:var(--purple);border-radius:999px;transition:width .4s}
+  .grad-countdown-card{border:1px solid var(--line);border-radius:10px;padding:18px;background:#fbf8ff;display:flex;justify-content:space-between;gap:22px;align-items:center;flex-wrap:wrap}
+  .grad-countdown-main{font-size:26px;font-weight:700;color:var(--purple)}
+  .grad-countdown-kicker{font-size:11px;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:6px}
+  .grad-countdown-card label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:5px}
+  .grad-countdown-card input[type=date]{border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:13px;font-family:inherit;color:var(--text)}
+
+  /* ── RECRUITING ── */
+  .role-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:16px;border-top:3px solid var(--purple)}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;margin-bottom:6px}
+  .role-company{font-size:16px;font-weight:700;margin-bottom:3px}
+  .role-title{color:var(--muted);font-size:13px;margin-bottom:10px}
+  .role-meta{color:#3f3f46;font-size:12px;line-height:1.75}
+  .role-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .link-chip{color:var(--purple);background:#f5f0ff;border:1px solid #ede9fe;border-radius:999px;padding:5px 10px;font-size:12px;text-decoration:none}
+  .link-chip:hover{background:var(--lav)}
+  .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .filters input,.filters select{border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:13px;font-family:inherit;color:var(--text);background:#fff}
+  .filters input{flex:1;min-width:160px}
+  .filters input:focus,.filters select:focus{outline:none;border-color:var(--purple)}
+
+  /* ── BUDGET ── */
+  .budget-summary{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);border-radius:8px;
+    background:linear-gradient(180deg,#fff,#fdfaff);
+    overflow:hidden;margin-bottom:20px;
+  }
+  .budget-summary::before{
+    content:"Budget Summary";grid-column:1/-1;
+    color:var(--purple);text-transform:uppercase;
+    letter-spacing:.14em;font-size:12px;font-weight:700;
+    padding:16px 22px 4px;
+  }
+  .budget-card{border-right:1px solid var(--line);padding:22px 18px 26px;text-align:center;background:transparent}
+  .budget-card:last-child{border-right:0}
+  .budget-label{color:#111;font-size:14px;font-weight:400;margin-bottom:8px}
+  .budget-value{font-size:30px;color:var(--purple);font-weight:400}
+  .budget-value.positive{color:#166534}
+  .budget-value.negative{color:#b91c1c}
+
+  /* ── QUICK LINKS ── */
+  .quick-group{margin-bottom:22px}
+  .quick-group h3{font-size:13px;color:var(--purple);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;font-weight:700}
+  .quick-link-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+  .quick-link-row:last-child{border-bottom:0}
+  .quick-link-row a{color:#111;text-decoration:none;font-weight:500;font-size:13.5px}
+  .quick-link-row a:hover{color:var(--purple);text-decoration:underline}
+
+  /* ── BUCKET LIST ── */
+  .bucket-board{display:flex;gap:14px;overflow-x:auto;padding:8px 4px 12px;flex-wrap:wrap}
+  .bucket-card{
+    min-width:200px;min-height:88px;border:1px solid #e5d5fb;
+    border-radius:10px;background:#efe0ff;padding:18px 16px 14px;
+    position:relative;transform:rotate(-1deg);
+  }
+  .bucket-card:nth-child(even){background:#fff;transform:rotate(1deg)}
+  .bucket-card::before{
+    content:"";position:absolute;top:-8px;left:50%;transform:translateX(-50%);
+    width:44px;height:11px;background:#b995e7;opacity:.75;border-radius:2px;
+  }
+  .bucket-title{font-size:14px;font-weight:600;margin-left:28px}
+  .bucket-category{margin-left:28px;font-size:12px;color:var(--muted)}
+  .bucket-card .role-meta,.bucket-card .role-links{margin-left:28px}
+
+  /* ── CLASS PILLS ── */
+  .class-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .class-pill{border:1px solid var(--line);background:#fff;color:#111;padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-family:inherit;transition:all .13s}
+  .class-pill.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+  .class-pill:hover:not(.active){background:var(--lav)}
+
+  /* ── EMPTY ── */
+  .empty{color:var(--muted);font-size:13px;padding:18px 0}
+
+  /* ── MODAL ── */
+  .modal{display:none;position:fixed;inset:0;background:rgba(30,10,60,.22);z-index:900;align-items:center;justify-content:center}
+  .modal.active{display:flex}
+  .modal-card{
+    background:#fff;border-radius:12px;padding:28px 28px 22px;
+    min-width:360px;max-width:520px;width:90%;
+    box-shadow:0 12px 48px rgba(91,33,182,.18);max-height:90vh;overflow-y:auto;
+  }
+  .modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+  .modal-head h3{font-size:16px;font-weight:700;color:var(--purple);margin:0}
+  .close{background:none;border:none;font-size:22px;color:var(--muted);cursor:pointer;line-height:1;padding:0}
+  .close:hover{color:var(--text)}
+  .form-grid{display:grid;gap:12px}
+  .form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .form-grid input,.form-grid select,.form-grid textarea{
+    border:1px solid var(--line);border-radius:6px;padding:8px 10px;
+    font-size:13.5px;font-family:inherit;color:var(--text);background:#fff;outline:none;
+  }
+  .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{border-color:var(--purple)}
+  .modal-actions{display:flex;gap:10px;margin-top:18px}
+
+  @media(max-width:1050px){
+    .snapshot,.home-top-grid,.home-bottom-grid,.two-col,.budget-summary{grid-template-columns:1fr}
+    .snapshot::before{grid-column:auto}
+    .snapshot-item{border-right:0;border-bottom:1px solid var(--line)}
+  }
+  @media(max-width:820px){
+    .sidebar{position:static;width:100%;height:auto;padding-bottom:10px}
+    .main{margin-left:0;width:100%;padding:18px}
+    .app{display:block}
+    .script-text{font-size:34px}
+    .script-line{width:44px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ═══ SIDEBAR ═══ -->
+  <aside class="sidebar">
+    <div class="brand">Nadine Zhong</div>
+    <nav class="nav">
+      <button class="active" onclick="showSection('home',this)">Home</button>
+      <button onclick="showSection('todo',this)">To-Do List</button>
+      <button onclick="showSection('classes',this)">Classes</button>
+      <button onclick="showSection('assignments',this)">Assignments</button>
+      <button onclick="showSection('recruiting',this)">Recruiting</button>
+      <button onclick="showSection('budget',this)">Budget</button>
+      <button onclick="showSection('quicklinks',this)">Quick Links</button>
+      <button onclick="showSection('bucket',this)">Senior Bucket List</button>
+    </nav>
+  </aside>
+
+  <!-- ═══ MAIN ═══ -->
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <div class="home-main-title" id="scriptTitle">NADINE'S SENIOR YEAR</div>
+        <h1 id="pageTitle"></h1>
+      </div>
+      <div class="date-pill">
+        <div id="today"></div>
+        <div class="date-greet" id="todayGreet"></div>
+      </div>
+    </div>
+
+    <!-- ═══ HOME ═══ -->
+    <section id="home" class="section active">
+      <!-- Snapshot -->
+      <div class="snapshot">
+        <div class="snapshot-item"><div class="snapshot-value" id="snapAssignments">0</div><div class="snapshot-label">Assignments Due</div></div>
+        <div class="snapshot-item"><div class="snapshot-value" id="snapRecruiting">0</div><div class="snapshot-label">Recruiting Deadlines</div></div>
+        <div class="snapshot-item"><div class="snapshot-value" id="snapDaily">0</div><div class="snapshot-label">Tasks Today</div></div>
+        <div class="snapshot-item"><div class="snapshot-value" id="snapGrad">0%</div><div class="snapshot-label">Graduation Progress</div></div>
+        <div class="snapshot-item calendar-snapshot">
+          <div class="calendar-snapshot-title">Link Google Calendar</div>
+          <div class="snapshot-label">Sync your events and view them in Google Calendar.</div>
+          <a class="calendar-snapshot-btn" href="https://calendar.google.com/calendar/u/0/r" target="_blank">Link Google Calendar</a>
+        </div>
+      </div>
+
+      <!-- Top 3 cards -->
+      <div class="home-top-grid">
+        <div class="home-card">
+          <div class="card-title-row"><h2>Today's Priorities</h2><span style="color:var(--muted);font-size:18px;cursor:default">•••</span></div>
+          <div id="homeDailyTasks"></div>
+        </div>
+        <div class="home-card">
+          <div class="card-title-row"><h2>Upcoming Deadlines</h2><span style="color:var(--muted);font-size:18px;cursor:default">•••</span></div>
+          <div id="homeDeadlines"></div>
+        </div>
+        <div class="home-card">
+          <div class="card-title-row"><h2>This Week</h2><span style="color:var(--muted);font-size:18px;cursor:default">•••</span></div>
+          <div id="homeWeekTable" class="week-list"></div>
+        </div>
+      </div>
+
+      <!-- Bottom 2 cards -->
+      <div class="home-bottom-grid">
+        <div class="home-card">
+          <div class="card-title-row">
+            <h2>Recent Assignments</h2>
+            <button class="text-link" onclick="showSection('assignments',document.querySelectorAll('.nav button')[3])">View all assignments →</button>
+          </div>
+          <div id="homeRecentAssignments"></div>
+          <div class="center-link">
+            <button class="text-link" onclick="showSection('assignments',document.querySelectorAll('.nav button')[3]);showAssignmentTrash()">View Trash</button>
+          </div>
+        </div>
+        <div class="home-card">
+          <div class="card-title-row"><h2>To Do List</h2><span style="color:var(--muted);font-size:18px;cursor:default">•••</span></div>
+          <div class="home-todo-columns">
+            <div>
+              <h3>Daily</h3>
+              <div id="homeTodoDaily"></div>
+              <button class="text-link add-task-link" onclick="openModal('task',{scope:'Daily',priority:'Medium',status:'Not started'})">+ Add task</button>
+            </div>
+            <div>
+              <h3>Weekly</h3>
+              <div id="homeTodoWeekly"></div>
+              <button class="text-link add-task-link" onclick="openModal('task',{scope:'Weekly',priority:'Medium',status:'Not started'})">+ Add task</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bucket List preview -->
+      <div class="home-card" style="margin-bottom:0">
+        <div class="card-title-row">
+          <h2>Senior Bucket List</h2>
+          <button class="text-link" onclick="showSection('bucket',document.querySelectorAll('.nav button')[7])">View all →</button>
+        </div>
+        <div id="homeBucketPreview" class="ticket-row"></div>
+        <div style="padding:0 18px 14px">
+          <button class="text-link add-task-link" onclick="openModal('bucket')">+ Add bucket list item</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TO-DO LIST ═══ -->
+    <section id="todo" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px;letter-spacing:.06em">To-Do List</h2><div class="helper" style="margin-top:4px">Daily tasks and weekly priorities. Checked-off tasks move to trash.</div></div>
+        <div class="actions">
+          <button class="btn secondary" onclick="showTaskTrash()">Task Trash</button>
+          <button class="btn" onclick="openModal('task')">+ Add Task</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="todo-panel">
+          <div class="todo-panel-head"><h2>Daily</h2><span id="dailyCount" class="badge interested">0</span></div>
+          <div id="dailyTasks"></div>
+        </div>
+        <div class="todo-panel">
+          <div class="todo-panel-head"><h2>Weekly</h2><span id="weeklyCount" class="badge interested">0</span></div>
+          <div id="weeklyTasks"></div>
+        </div>
+      </div>
+      <div id="taskTrashPanel" class="trash-panel" style="display:none">
+        <div class="section-head">
+          <div><h2>Task Trash</h2><div class="helper">Completed or deleted tasks.</div></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="hideTaskTrash()">Hide Trash</button>
+            <button class="btn danger" onclick="clearTaskTrash()">Clear Trash</button>
+          </div>
+        </div>
+        <div class="table-wrap"><div id="taskTrashTable"></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ CLASSES ═══ -->
+    <section id="classes" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Classes</h2><div class="helper" style="margin-top:4px">Academic hub with assignments and graduation progress.</div></div>
+        <button class="btn" onclick="openModal('class')">+ Add Class</button>
+      </div>
+      <div class="table-wrap"><div id="classesTable"></div></div>
+
+      <div class="divider"></div>
+      <div class="section-head"><div><h2 style="font-size:14px">Graduation Countdown</h2><div class="helper" style="margin-top:4px">Set your graduation date to start the countdown.</div></div></div>
+      <div class="grad-countdown-card">
+        <div>
+          <div class="grad-countdown-kicker">Senior year countdown</div>
+          <div class="grad-countdown-main" id="gradCountdownText">Set your graduation date</div>
+          <div class="helper" id="gradCountdownDate"></div>
+        </div>
+        <label>Graduation date<input type="date" id="graduationDateInput" onchange="saveGraduationDate()"></label>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Graduation Tracker</h2><div class="helper" style="margin-top:4px">Track graduation requirements.</div></div>
+        <button class="btn" onclick="openModal('requirement')">+ Add Requirement</button>
+      </div>
+      <div class="helper">Completion: <strong id="gradPercent">0%</strong></div>
+      <div class="progress-bar"><div class="progress-fill" id="gradFill" style="width:0%"></div></div>
+      <div class="table-wrap"><div id="graduationTable"></div></div>
+    </section>
+
+    <!-- ═══ ASSIGNMENTS ═══ -->
+    <section id="assignments" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Assignments</h2><div class="helper" style="margin-top:4px">Full assignment table with class filters.</div></div>
+        <div class="actions">
+          <a class="btn secondary" href="https://learn.bu.edu/" target="_blank">Open Blackboard</a>
+          <button class="btn secondary" onclick="showAssignmentTrash()">Trash Bin</button>
+          <button class="btn" onclick="openModal('assignment')">+ Add Assignment</button>
+        </div>
+      </div>
+      <div id="assignmentClassCounts" class="class-pills"></div>
+      <div class="filters">
+        <input id="assignmentSearch" placeholder="Search assignments..." oninput="renderAssignments()">
+        <select id="assignmentStatusFilter" onchange="renderAssignments()">
+          <option value="">All statuses</option>
+          <option>Not started</option><option>In progress</option>
+          <option>Submitted</option><option>Graded</option><option>Completed</option>
+        </select>
+      </div>
+      <div class="table-wrap"><div id="assignmentsTable"></div></div>
+
+      <div id="assignmentTrashPanel" class="trash-panel" style="display:none">
+        <div class="section-head">
+          <div><h2>Trash Bin</h2><div class="helper">Completed or deleted assignments.</div></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="hideAssignmentTrash()">Hide Trash</button>
+            <button class="btn danger" onclick="clearAssignmentTrash()">Clear Trash</button>
+          </div>
+        </div>
+        <div class="table-wrap"><div id="assignmentTrashTable"></div></div>
+      </div>
+    </section>
+
+    <!-- ═══ RECRUITING ═══ -->
+    <section id="recruiting" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Recruiting</h2><div class="helper" style="margin-top:4px">Applications, interviews, and resume versions.</div></div>
+        <button class="btn" onclick="openModal('recruiting')">+ Add Role</button>
+      </div>
+      <div class="filters">
+        <input id="recruitingSearch" placeholder="Search company or role..." oninput="renderRecruiting()">
+        <select id="recruitingStatusFilter" onchange="renderRecruiting()">
+          <option value="">All statuses</option>
+          <option>Interested</option><option>Applied</option><option>Networking</option>
+          <option>Interviewing</option><option>Rejected</option><option>Offer</option>
+        </select>
+      </div>
+      <div id="recruitingCards" class="card-grid"></div>
+
+      <div class="divider"></div>
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Interviews</h2></div>
+        <button class="btn" onclick="openModal('interview')">+ Add Interview</button>
+      </div>
+      <div id="interviewCards" class="card-grid"></div>
+
+      <div class="divider"></div>
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Resume Versions</h2></div>
+        <button class="btn" onclick="openModal('resume')">+ Add Resume</button>
+      </div>
+      <div id="resumeCards" class="card-grid"></div>
+    </section>
+
+    <!-- ═══ BUDGET ═══ -->
+    <section id="budget" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Budget</h2><div class="helper" style="margin-top:4px">Income, expenses, and transaction tracking.</div></div>
+        <button class="btn" onclick="openModal('budget')">+ Add Transaction</button>
+      </div>
+      <div class="budget-summary">
+        <div class="budget-card"><div class="budget-label">Income</div><div class="budget-value" id="budgetIncome">$0</div></div>
+        <div class="budget-card"><div class="budget-label">Expenses</div><div class="budget-value" id="budgetExpenses">$0</div></div>
+        <div class="budget-card"><div class="budget-label">Net</div><div class="budget-value" id="budgetNet">$0</div></div>
+        <div class="budget-card"><div class="budget-label">Transactions</div><div class="budget-value" id="budgetTransactions">0</div></div>
+      </div>
+      <div class="table-wrap" id="budgetTableWrap"><div id="budgetTable"></div></div>
+    </section>
+
+    <!-- ═══ QUICK LINKS ═══ -->
+    <section id="quicklinks" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Quick Links</h2></div>
+        <button class="btn" onclick="openModal('quickLink')">+ Add Link</button>
+      </div>
+      <div id="quickLinksGrid"></div>
+    </section>
+
+    <!-- ═══ BUCKET LIST ═══ -->
+    <section id="bucket" class="section">
+      <div class="section-head">
+        <div><h2 style="font-size:14px">Senior Bucket List</h2><div class="helper" style="margin-top:4px">Fun memories and goals before graduation. Checked-off items move to trash.</div></div>
+        <div class="actions">
+          <button class="btn secondary" onclick="showBucketTrash()">Bucket Trash</button>
+          <button class="btn" onclick="openModal('bucket')">+ Add Item</button>
+        </div>
+      </div>
+      <div id="bucketCards" class="bucket-board"></div>
+      <div id="bucketTrashPanel" class="trash-panel" style="display:none">
+        <div class="section-head">
+          <div><h2>Bucket List Trash</h2><div class="helper">Completed or deleted items.</div></div>
+          <div class="actions">
+            <button class="btn secondary" onclick="hideBucketTrash()">Hide Trash</button>
+            <button class="btn danger" onclick="clearBucketTrash()">Clear Trash</button>
+          </div>
+        </div>
+        <div class="table-wrap"><div id="bucketTrashTable"></div></div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add Item</h3>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+    <form id="modalForm" onsubmit="saveItem(event)">
+      <div id="formFields" class="form-grid"></div>
+      <div class="modal-actions">
+        <button class="btn" type="submit">Save</button>
+        <button class="btn secondary" type="button" onclick="closeModal()">Cancel</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "nadinesSeniorYear_v2";
+let currentType = "";
+let editingId = null;
+let selectedAssignmentClass = "";
+
+let data = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+  graduationDate:"",
+  calendarEvents:[
+    {id:uid(), title:"Finance Class",         date:"2025-05-19", category:"School"},
+    {id:uid(), title:"Coffee Chat – Deloitte", date:"2025-05-20", category:"Recruiting"},
+    {id:uid(), title:"Case Writeup Due",       date:"2025-05-21", category:"School"},
+    {id:uid(), title:"Networking Event",       date:"2025-05-22", category:"Recruiting"},
+    {id:uid(), title:"IS Homework Due",        date:"2025-05-23", category:"School"},
+    {id:uid(), title:"Study Session",          date:"2025-05-24", category:"Personal"},
+    {id:uid(), title:"Personal Time",          date:"2025-05-25", category:"Personal"}
+  ],
+  assignmentTrash:[],
+  taskTrash:[],
+  bucketTrash:[],
+  quickLinks:[
+    {id:uid(), title:"BU Blackboard",    url:"https://learn.bu.edu/",                   category:"School",    description:"Classes and assignments"},
+    {id:uid(), title:"Handshake",        url:"https://bu.joinhandshake.com/",            category:"Recruiting",description:"Career events and jobs"},
+    {id:uid(), title:"Google Calendar",  url:"https://calendar.google.com/calendar/u/0/r",category:"Personal",description:"Schedule and events"},
+    {id:uid(), title:"LinkedIn",         url:"https://linkedin.com",                    category:"Recruiting",description:"Networking and jobs"}
+  ],
+  classes:[
+    {id:uid(), course:"Finance Capstone",  professor:"TBD", credits:4, schedule:"Mon/Wed 10:00 AM", location:"Questrom", officeHours:"TBD", notes:"Senior year course"},
+    {id:uid(), course:"Information Systems",professor:"TBD",credits:4, schedule:"Tue/Thu 2:00 PM",  location:"BU",       officeHours:"TBD", notes:"Project-heavy class"},
+    {id:uid(), course:"Operations",        professor:"TBD", credits:4, schedule:"TBD",              location:"BU",       officeHours:"TBD", notes:""}
+  ],
+  assignments:[
+    {id:uid(), className:"Finance Capstone",   name:"Finance case writeup", dueDate:"2025-05-23", status:"In progress", priority:"High",   grade:"", notes:""},
+    {id:uid(), className:"Information Systems",name:"Homework 2",           dueDate:"2025-05-20", status:"Completed",   priority:"Medium", grade:"", notes:""},
+    {id:uid(), className:"Operations",         name:"Operations Quiz 3",    dueDate:"2025-05-22", status:"Not started", priority:"Low",    grade:"", notes:""}
+  ],
+  recruiting:[
+    {id:uid(), company:"Bain", role:"Associate Consultant", deadline:"2025-05-27", status:"Interested",  contact:"BU alum",    followUp:"", jobLink:"", notesLink:"", coffeeChatLink:"", notes:"Prep behavioral + case"},
+    {id:uid(), company:"BCG",  role:"Associate Consultant", deadline:"2025-05-27", status:"Networking",  contact:"Coffee chat", followUp:"", jobLink:"", notesLink:"", coffeeChatLink:"", notes:""}
+  ],
+  interviews:[],
+  resumes:[],
+  budget:[],
+  requirements:[
+    {id:uid(), requirement:"Finance concentration", category:"Questrom", status:"In progress", notes:""},
+    {id:uid(), requirement:"IS concentration",      category:"Questrom", status:"In progress", notes:""},
+    {id:uid(), requirement:"Hub requirements",      category:"BU Hub",   status:"In progress", notes:""}
+  ],
+  bucket:[
+    {id:uid(), item:"Travel somewhere new",       category:"Memory",  status:"Not started", notes:""},
+    {id:uid(), item:"Attend a concert",            category:"Fun",     status:"Not started", notes:""},
+    {id:uid(), item:"Take a solo trip",            category:"Personal",status:"Not started", notes:""},
+    {id:uid(), item:"Watch the sunrise",           category:"Memory",  status:"Not started", notes:""},
+    {id:uid(), item:"Make memories with friends",  category:"Friends", status:"Not started", notes:""},
+    {id:uid(), item:"Attend every home game",      category:"BU",      status:"Not started", notes:""}
+  ],
+  tasks:[
+    {id:uid(), title:"Finish Finance case writeup",scope:"Daily",  priority:"High",   dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Email Nancy",                scope:"Daily",  priority:"Medium", dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Update Bain application",    scope:"Daily",  priority:"Medium", dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Review interview notes",     scope:"Daily",  priority:"Medium", dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Go to the gym",              scope:"Daily",  priority:"Low",    dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Study for midterm",          scope:"Weekly", priority:"High",   dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Update resume",              scope:"Weekly", priority:"Medium", dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Reach out to 2 people",      scope:"Weekly", priority:"Medium", dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Clean room",                 scope:"Weekly", priority:"Low",    dueDate:"", status:"Not started", notes:""},
+    {id:uid(), title:"Plan weekend",               scope:"Weekly", priority:"Low",    dueDate:"", status:"Not started", notes:""}
+  ]
+};
+
+function uid(){ return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36)+Math.random().toString(36).slice(2); }
+function saveData(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+
+// ── DATE / GREETING ──
+(function initDate(){
+  const now = new Date();
+  document.getElementById("today").textContent = now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+  const h = now.getHours();
+  document.getElementById("todayGreet").textContent = (h<12?"Good morning":h<17?"Good afternoon":"Good evening")+", Nadine!";
+})();
+
+// ── NAVIGATION ──
+function showSection(id, btn){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  // Toggle title style
+  const isHome = id==="home";
+  document.getElementById("scriptTitle").style.display = isHome?"":"none";
+  document.getElementById("pageTitle").style.display = isHome?"none":"";
+  if(!isHome) document.getElementById("pageTitle").textContent = btn ? btn.textContent.trim() : "";
+  renderAll();
+}
+
+// ── FORMATTERS ──
+function fmtDate(d){ if(!d) return ""; const dt=new Date(d+"T00:00:00"); return dt.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}); }
+function statusClass(t){ return String(t||"").toLowerCase().replaceAll(" ","-"); }
+function money(n){ return "$"+Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function daysUntil(d){ const t=new Date(); t.setHours(0,0,0,0); return Math.ceil((new Date(d+"T00:00:00")-t)/(864e5)); }
+function table(headers, rows){
+  if(!rows.length) return `<div class="empty">No items yet. Add one to get started.</div>`;
+  return `<table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+function classAssignmentStats(c){
+  const list=data.assignments.filter(a=>a.className===c);
+  const done=list.filter(a=>["Submitted","Graded","Completed"].includes(a.status)).length;
+  return {total:list.length, completed:done, remaining:list.length-done};
+}
+function graduationProgress(){
+  const done=data.requirements.filter(r=>r.status==="Completed").length;
+  return data.requirements.length ? Math.round(done/data.requirements.length*100) : 0;
+}
+function upcomingDeadlines(){
+  const asgn = data.assignments
+    .filter(a=>a.dueDate && daysUntil(a.dueDate)>=0 && daysUntil(a.dueDate)<=30)
+    .map(a=>({date:a.dueDate,title:a.name,meta:a.className}));
+  const rec = data.recruiting
+    .filter(r=>r.deadline && daysUntil(r.deadline)>=0 && daysUntil(r.deadline)<=30)
+    .map(r=>({date:r.deadline,title:r.company+" Application",meta:"Recruiting"}));
+  return [...asgn,...rec].sort((a,b)=>new Date(a.date)-new Date(b.date));
+}
+
+// ── RENDER HOME ──
+function renderHome(){
+  const daily = data.tasks.filter(t=>t.scope==="Daily" && t.status!=="Completed");
+  const weekly = data.tasks.filter(t=>t.scope==="Weekly" && t.status!=="Completed");
+  const deadlines = upcomingDeadlines();
+
+  document.getElementById("snapDaily").textContent = daily.length;
+  document.getElementById("snapAssignments").textContent = data.assignments.filter(a=>a.dueDate&&daysUntil(a.dueDate)>=0&&daysUntil(a.dueDate)<=30).length;
+  document.getElementById("snapRecruiting").textContent = data.recruiting.filter(r=>r.deadline&&daysUntil(r.deadline)>=0&&daysUntil(r.deadline)<=30).length;
+  document.getElementById("snapGrad").textContent = graduationProgress()+"%";
+
+  // Today's priorities
+  document.getElementById("homeDailyTasks").innerHTML =
+    daily.slice(0,5).map(t=>`
+      <div class="task-line">
+        <input type="checkbox" id="ht_${t.id}" onchange="toggleTask('${t.id}')">
+        <label for="ht_${t.id}">${t.title}</label>
+      </div>`).join("") +
+    `<button class="text-link add-task-link" onclick="openModal('task',{scope:'Daily',priority:'Medium',status:'Not started'})">+ Add task</button>`;
+
+  // Upcoming deadlines
+  const days7 = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  document.getElementById("homeDeadlines").innerHTML =
+    deadlines.slice(0,4).map(d=>{
+      const dt=new Date(d.date+"T00:00:00");
+      return `<div class="deadline-row">
+        <div class="date-bubble">
+          <span>${dt.toLocaleDateString(undefined,{month:"short"})}</span>
+          <span>${dt.getDate()}</span>
+        </div>
+        <div><div class="deadline-title">${d.title}</div><div class="deadline-meta">${d.meta}</div></div>
+      </div>`;
+    }).join("") +
+    `<div style="padding:8px 0 4px"><button class="text-link" onclick="showSection('assignments',document.querySelectorAll('.nav button')[3])">View all deadlines →</button></div>`;
+
+  // This week
+  const dayNames=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+  document.getElementById("homeWeekTable").innerHTML =
+    data.calendarEvents.slice(0,7).map(e=>{
+      const day = e.date ? dayNames[new Date(e.date+"T00:00:00").getDay()] : "";
+      return `<div class="week-row"><div class="day">${day}</div><div>${e.title}</div></div>`;
+    }).join("");
+
+  // Recent assignments
+  document.getElementById("homeRecentAssignments").innerHTML =
+    table(["Assignment","Class","Due Date","Status"],
+      data.assignments.slice(0,4).map(a=>`
+        <tr><td>${a.name}</td><td>${a.className}</td><td>${fmtDate(a.dueDate)}</td>
+        <td><span class="badge ${statusClass(a.status)}">${a.status}</span></td></tr>`));
+
+  // ToDo columns
+  document.getElementById("homeTodoDaily").innerHTML =
+    daily.slice(0,5).map(t=>`<div class="task-line" style="padding:5px 0"><input type="checkbox" id="hd_${t.id}" onchange="toggleTask('${t.id}')"><label for="hd_${t.id}">${t.title}</label></div>`).join("");
+  document.getElementById("homeTodoWeekly").innerHTML =
+    weekly.slice(0,5).map(t=>`<div class="task-line" style="padding:5px 0"><input type="checkbox" id="hw_${t.id}" onchange="toggleTask('${t.id}')"><label for="hw_${t.id}">${t.title}</label></div>`).join("");
+
+  // Bucket preview
+  document.getElementById("homeBucketPreview").innerHTML =
+    data.bucket.slice(0,6).map(b=>`
+      <div class="mini-ticket">
+        <input type="checkbox" onchange="moveBucketToTrash('${b.id}','Checked off')">
+        <span>${b.item}</span>
+      </div>`).join("");
+}
+
+// ── RENDER TODO ──
+function renderTodo(){
+  renderTaskList("Daily","dailyTasks","dailyCount");
+  renderTaskList("Weekly","weeklyTasks","weeklyCount");
+  renderTaskTrash();
+}
+function renderTaskList(scope,targetId,countId){
+  const tasks=data.tasks.filter(t=>t.scope===scope);
+  document.getElementById(countId).textContent=tasks.filter(t=>t.status!=="Completed").length;
+  document.getElementById(targetId).innerHTML=tasks.map(t=>`
+    <div class="todo-card">
+      <input type="checkbox" ${t.status==="Completed"?"checked":""} onchange="toggleTask('${t.id}')">
+      <div>
+        <div class="todo-title">${t.title}</div>
+        ${t.notes?`<div class="helper">${t.notes}</div>`:""}
+        <div class="todo-footer">
+          <span class="badge ${statusClass(t.priority)}">${t.priority}</span>
+          <div class="actions">
+            <button class="btn small secondary" onclick="editItem('task','${t.id}')">Edit</button>
+            <button class="btn small danger" onclick="deleteItem('tasks','${t.id}')">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>`).join("") || `<div class="empty">No ${scope.toLowerCase()} tasks yet.</div>`;
+}
+function toggleTask(id){
+  const t=data.tasks.find(x=>x.id===id); if(!t) return;
+  moveTaskToTrash(id,"Checked off");
+}
+function moveTaskToTrash(id,reason="Deleted"){
+  const item=data.tasks.find(t=>t.id===id); if(!item) return;
+  data.taskTrash=data.taskTrash||[];
+  data.taskTrash.push({...item,status:"Completed",trashReason:reason,trashedAt:new Date().toISOString()});
+  data.tasks=data.tasks.filter(t=>t.id!==id);
+  saveData(); renderAll();
+}
+function restoreTask(id){
+  const item=(data.taskTrash||[]).find(t=>t.id===id); if(!item) return;
+  const {trashReason,trashedAt,...restored}=item; restored.status="Not started";
+  data.tasks.push(restored);
+  data.taskTrash=data.taskTrash.filter(t=>t.id!==id);
+  saveData(); renderAll();
+}
+function renderTaskTrash(){
+  const el=document.getElementById("taskTrashTable"); if(!el) return;
+  el.innerHTML=table(["Task","List","Priority",""],
+    (data.taskTrash||[]).map(t=>`<tr>
+      <td><strong>${t.title}</strong><br><span class="helper">${t.trashReason||""}</span></td>
+      <td>${t.scope}</td>
+      <td><span class="badge ${statusClass(t.priority)}">${t.priority||""}</span></td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="restoreTask('${t.id}')">Restore</button>
+        <button class="btn small danger" onclick="permanentlyDeleteTask('${t.id}')">Delete Forever</button>
+      </td></tr>`));
+}
+function showTaskTrash(){ document.getElementById("taskTrashPanel").style.display="block"; renderTaskTrash(); }
+function hideTaskTrash(){ document.getElementById("taskTrashPanel").style.display="none"; }
+function clearTaskTrash(){ if(confirm("Clear the task trash bin?")){ data.taskTrash=[]; saveData(); renderAll(); } }
+function permanentlyDeleteTask(id){ if(confirm("Permanently delete?")){ data.taskTrash=(data.taskTrash||[]).filter(t=>t.id!==id); saveData(); renderAll(); } }
+
+// ── RENDER CLASSES ──
+function renderClasses(){
+  const rows=data.classes.map(c=>{
+    const s=classAssignmentStats(c.course);
+    return `<tr>
+      <td><strong>${c.course}</strong><br><span class="helper">${c.notes||""}</span></td>
+      <td>${c.professor}</td><td>${c.credits||""}</td><td>${c.schedule}</td>
+      <td>${s.total}</td><td>${s.completed}</td><td>${s.remaining}</td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="filterClassFromClasses('${c.course}')">View Assignments</button>
+        <button class="btn small secondary" onclick="editItem('class','${c.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('classes','${c.id}')">Delete</button>
+      </td></tr>`;
+  });
+  document.getElementById("classesTable").innerHTML=table(["Class","Professor","Credits","Schedule","Assignments","Completed","Remaining",""],rows);
+  renderGraduationCountdown();
+  renderGraduation();
+}
+function filterClassFromClasses(c){ selectedAssignmentClass=c; showSection('assignments',document.querySelectorAll('.nav button')[3]); renderAll(); }
+function saveGraduationDate(){ data.graduationDate=document.getElementById("graduationDateInput").value; saveData(); renderGraduationCountdown(); }
+function renderGraduationCountdown(){
+  const input=document.getElementById("graduationDateInput"); if(!input) return;
+  input.value=data.graduationDate||"";
+  const txt=document.getElementById("gradCountdownText");
+  const sub=document.getElementById("gradCountdownDate");
+  if(!data.graduationDate){ txt.textContent="Set your graduation date"; sub.textContent=""; return; }
+  const today=new Date(); today.setHours(0,0,0,0);
+  const grad=new Date(data.graduationDate+"T00:00:00");
+  const diff=Math.ceil((grad-today)/864e5);
+  txt.textContent = diff>0?`${diff} days until graduation!`:diff===0?"Graduation is today!":`Graduated ${Math.abs(diff)} days ago!`;
+  sub.textContent="Graduation date: "+fmtDate(data.graduationDate);
+}
+function renderGraduation(){
+  const pct=graduationProgress();
+  document.getElementById("gradPercent").textContent=pct+"%";
+  document.getElementById("gradFill").style.width=pct+"%";
+  document.getElementById("graduationTable").innerHTML=table(["Requirement","Category","Status",""],
+    data.requirements.map(r=>`<tr>
+      <td><strong>${r.requirement}</strong><br><span class="helper">${r.notes||""}</span></td>
+      <td>${r.category}</td>
+      <td><span class="badge ${statusClass(r.status)}">${r.status}</span></td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="editItem('requirement','${r.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('requirements','${r.id}')">Delete</button>
+      </td></tr>`));
+}
+
+// ── RENDER ASSIGNMENTS ──
+function renderAssignments(){
+  const counts={};
+  data.assignments.forEach(a=>counts[a.className||"Unassigned"]=(counts[a.className||"Unassigned"]||0)+1);
+  document.getElementById("assignmentClassCounts").innerHTML=
+    `<button class="class-pill ${!selectedAssignmentClass?"active":""}" onclick="clearAssignmentClassFilter()">All (${data.assignments.length})</button>`+
+    Object.entries(counts).map(([c,n])=>`<button class="class-pill ${selectedAssignmentClass===c?"active":""}" onclick="setAssignmentClassFilter('${c}')">${c} (${n})</button>`).join("");
+  const q=(document.getElementById("assignmentSearch")?.value||"").toLowerCase();
+  const st=document.getElementById("assignmentStatusFilter")?.value||"";
+  const filtered=data.assignments.filter(a=>
+    (!q||`${a.name} ${a.className} ${a.notes}`.toLowerCase().includes(q))&&
+    (!st||a.status===st)&&
+    (!selectedAssignmentClass||a.className===selectedAssignmentClass));
+  document.getElementById("assignmentsTable").innerHTML=table(
+    ["Assignment","Class","Due","Status","Priority","Grade",""],
+    filtered.map(a=>`<tr>
+      <td><strong>${a.name}</strong><br><span class="helper">${a.notes||""}</span></td>
+      <td>${a.className}</td><td>${fmtDate(a.dueDate)}</td>
+      <td><span class="badge ${statusClass(a.status)}">${a.status}</span></td>
+      <td><span class="badge ${statusClass(a.priority)}">${a.priority}</span></td>
+      <td>${a.grade||""}</td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="editItem('assignment','${a.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('assignments','${a.id}')">Delete</button>
+      </td></tr>`));
+  renderAssignmentTrash();
+}
+function setAssignmentClassFilter(c){ selectedAssignmentClass=c; renderAssignments(); }
+function clearAssignmentClassFilter(){ selectedAssignmentClass=""; renderAssignments(); }
+function moveAssignmentToTrash(id,reason="Deleted"){
+  const item=data.assignments.find(a=>a.id===id); if(!item) return;
+  data.assignmentTrash.push({...item,trashReason:reason,trashedAt:new Date().toISOString()});
+  data.assignments=data.assignments.filter(a=>a.id!==id);
+  saveData(); renderAll();
+}
+function restoreAssignment(id){
+  const item=data.assignmentTrash.find(a=>a.id===id); if(!item) return;
+  const {trashReason,trashedAt,...rest}=item;
+  data.assignments.push(rest);
+  data.assignmentTrash=data.assignmentTrash.filter(a=>a.id!==id);
+  saveData(); renderAll();
+}
+function renderAssignmentTrash(){
+  const el=document.getElementById("assignmentTrashTable"); if(!el) return;
+  el.innerHTML=table(["Assignment","Class","Due","Status",""],
+    data.assignmentTrash.map(a=>`<tr>
+      <td><strong>${a.name}</strong><br><span class="helper">${a.trashReason||""}</span></td>
+      <td>${a.className}</td><td>${fmtDate(a.dueDate)}</td>
+      <td><span class="badge ${statusClass(a.status)}">${a.status}</span></td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="restoreAssignment('${a.id}')">Restore</button>
+        <button class="btn small danger" onclick="permanentlyDeleteAssignment('${a.id}')">Delete Forever</button>
+      </td></tr>`));
+}
+function showAssignmentTrash(){ document.getElementById("assignmentTrashPanel").style.display="block"; renderAssignmentTrash(); }
+function hideAssignmentTrash(){ document.getElementById("assignmentTrashPanel").style.display="none"; }
+function clearAssignmentTrash(){ if(confirm("Clear the assignment trash bin?")){ data.assignmentTrash=[]; saveData(); renderAll(); } }
+function permanentlyDeleteAssignment(id){ if(confirm("Permanently delete?")){ data.assignmentTrash=data.assignmentTrash.filter(a=>a.id!==id); saveData(); renderAll(); } }
+
+// ── RENDER RECRUITING ──
+function renderRecruiting(){
+  const q=(document.getElementById("recruitingSearch")?.value||"").toLowerCase();
+  const st=document.getElementById("recruitingStatusFilter")?.value||"";
+  const list=data.recruiting.filter(r=>(!q||`${r.company} ${r.role} ${r.notes}`.toLowerCase().includes(q))&&(!st||r.status===st));
+  document.getElementById("recruitingCards").innerHTML=list.map(r=>`
+    <div class="role-card">
+      <div class="role-company">${r.company}</div>
+      <div class="role-title">${r.role}</div>
+      <div class="role-meta">
+        <span class="badge ${statusClass(r.status)}">${r.status}</span><br>
+        ${r.deadline?`Deadline: ${fmtDate(r.deadline)}<br>`:""}
+        ${r.contact?`Contact: ${r.contact}<br>`:""}
+        ${r.notes||""}
+      </div>
+      <div class="role-links">
+        ${r.jobLink?`<a class="link-chip" href="${r.jobLink}" target="_blank">Job Link</a>`:""}
+        <button class="btn small secondary" onclick="editItem('recruiting','${r.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('recruiting','${r.id}')">Delete</button>
+      </div>
+    </div>`).join("")||`<div class="empty">No roles yet.</div>`;
+
+  document.getElementById("interviewCards").innerHTML=data.interviews.map(i=>`
+    <div class="role-card">
+      <div class="role-company">${i.company}</div>
+      <div class="role-title">${i.round}</div>
+      <div class="role-meta">${i.role}<br>${fmtDate(i.date)}<br><span class="badge ${statusClass(i.status)}">${i.status}</span></div>
+      <div class="role-links">
+        <button class="btn small secondary" onclick="editItem('interview','${i.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('interviews','${i.id}')">Delete</button>
+      </div>
+    </div>`).join("")||`<div class="empty">No interviews yet.</div>`;
+
+  document.getElementById("resumeCards").innerHTML=data.resumes.map(r=>`
+    <div class="role-card">
+      <div class="role-company">${r.name}</div>
+      <div class="role-title">${r.version} • ${r.focus}</div>
+      <div class="role-meta"><span class="badge ${statusClass(r.status)}">${r.status}</span><br>${r.notes||""}</div>
+      <div class="role-links">
+        ${r.link?`<a class="link-chip" href="${r.link}" target="_blank">Open Resume</a>`:""}
+        <button class="btn small secondary" onclick="editItem('resume','${r.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('resumes','${r.id}')">Delete</button>
+      </div>
+    </div>`).join("")||`<div class="empty">No resume versions yet.</div>`;
+}
+
+// ── RENDER BUDGET ──
+function renderBudget(){
+  const income=data.budget.filter(b=>b.type==="Income").reduce((s,b)=>s+Number(b.amount||0),0);
+  const expenses=data.budget.filter(b=>b.type==="Expense").reduce((s,b)=>s+Number(b.amount||0),0);
+  const net=income-expenses;
+  document.getElementById("budgetIncome").textContent=money(income);
+  document.getElementById("budgetExpenses").textContent=money(expenses);
+  const netEl=document.getElementById("budgetNet");
+  netEl.textContent=money(net);
+  netEl.className="budget-value"+(net>0?" positive":net<0?" negative":"");
+  document.getElementById("budgetTransactions").textContent=data.budget.length;
+  const wrap=document.getElementById("budgetTableWrap");
+  if(!data.budget.length){ wrap.style.display="none"; return; }
+  wrap.style.display="";
+  document.getElementById("budgetTable").innerHTML=table(
+    ["Date","Category","Type","Amount","Notes",""],
+    data.budget.map(b=>`<tr>
+      <td>${fmtDate(b.date)}</td><td>${b.category}</td>
+      <td><span class="badge ${b.type==="Income"?"completed":"high"}">${b.type}</span></td>
+      <td>${money(b.amount)}</td><td>${b.notes||""}</td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="editItem('budget','${b.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('budget','${b.id}')">Delete</button>
+      </td></tr>`));
+}
+
+// ── RENDER QUICK LINKS ──
+function renderQuickLinks(){
+  const groups=["School","Recruiting","Personal","Other"];
+  document.getElementById("quickLinksGrid").innerHTML=groups.map(g=>{
+    const links=data.quickLinks.filter(l=>(l.category||"Other")===g);
+    if(!links.length) return "";
+    return `<div class="quick-group"><h3>${g}</h3><div class="card">`+
+      links.map(l=>`<div class="quick-link-row">
+        <div><a href="${l.url}" target="_blank">${l.title}</a><div class="helper">${l.description||l.url}</div></div>
+        <div class="actions">
+          <button class="btn small secondary" onclick="editItem('quickLink','${l.id}')">Edit</button>
+          <button class="btn small danger" onclick="deleteItem('quickLinks','${l.id}')">Delete</button>
+        </div></div>`).join("")+`</div></div>`;
+  }).join("");
+}
+
+// ── RENDER BUCKET ──
+function renderBucket(){
+  document.getElementById("bucketCards").innerHTML=data.bucket.map(b=>`
+    <div class="bucket-card">
+      <input type="checkbox" style="position:absolute;left:16px;top:20px" onchange="moveBucketToTrash('${b.id}','Checked off')">
+      <div class="bucket-title">${b.item}</div>
+      <div class="bucket-category">${b.category}</div>
+      <div class="role-meta"><span class="badge ${statusClass(b.status)}">${b.status}</span><br>${b.notes||""}</div>
+      <div class="role-links">
+        <button class="btn small secondary" onclick="editItem('bucket','${b.id}')">Edit</button>
+        <button class="btn small danger" onclick="deleteItem('bucket','${b.id}')">Delete</button>
+      </div>
+    </div>`).join("")||`<div class="empty">No bucket list items yet. Add one!</div>`;
+  renderBucketTrash();
+}
+function moveBucketToTrash(id,reason="Deleted"){
+  const item=data.bucket.find(b=>b.id===id); if(!item) return;
+  data.bucketTrash=data.bucketTrash||[];
+  data.bucketTrash.push({...item,status:"Completed",trashReason:reason,trashedAt:new Date().toISOString()});
+  data.bucket=data.bucket.filter(b=>b.id!==id);
+  saveData(); renderAll();
+}
+function restoreBucket(id){
+  const item=(data.bucketTrash||[]).find(b=>b.id===id); if(!item) return;
+  const {trashReason,trashedAt,...restored}=item; restored.status="Not started";
+  data.bucket.push(restored);
+  data.bucketTrash=data.bucketTrash.filter(b=>b.id!==id);
+  saveData(); renderAll();
+}
+function renderBucketTrash(){
+  const el=document.getElementById("bucketTrashTable"); if(!el) return;
+  el.innerHTML=table(["Item","Category","Status",""],
+    (data.bucketTrash||[]).map(b=>`<tr>
+      <td><strong>${b.item}</strong><br><span class="helper">${b.trashReason||""}</span></td>
+      <td>${b.category}</td>
+      <td><span class="badge ${statusClass(b.status)}">${b.status}</span></td>
+      <td class="actions">
+        <button class="btn small secondary" onclick="restoreBucket('${b.id}')">Restore</button>
+        <button class="btn small danger" onclick="permanentlyDeleteBucket('${b.id}')">Delete Forever</button>
+      </td></tr>`));
+}
+function showBucketTrash(){ document.getElementById("bucketTrashPanel").style.display="block"; renderBucketTrash(); }
+function hideBucketTrash(){ document.getElementById("bucketTrashPanel").style.display="none"; }
+function clearBucketTrash(){ if(confirm("Clear the bucket list trash?")){ data.bucketTrash=[]; saveData(); renderAll(); } }
+function permanentlyDeleteBucket(id){ if(confirm("Permanently delete?")){ data.bucketTrash=(data.bucketTrash||[]).filter(b=>b.id!==id); saveData(); renderAll(); } }
+
+// ── RENDER ALL ──
+function renderAll(){
+  renderHome(); renderTodo(); renderClasses(); renderAssignments();
+  renderRecruiting(); renderBudget(); renderQuickLinks(); renderBucket();
+}
+
+// ── MODAL & FIELD TEMPLATES ──
+const fieldTemplates = {
+  quickLink:[["title","Title"],["url","URL"],["category","Category","select",["School","Recruiting","Personal","Other"]],["description","Description"]],
+  class:[["course","Course name"],["professor","Professor"],["credits","Credits","number"],["schedule","Days/time"],["location","Location"],["officeHours","Office hours"],["notes","Notes","textarea"]],
+  assignment:[["className","Class","classSelect"],["name","Assignment name"],["dueDate","Due date","date"],["status","Status","select",["Not started","In progress","Completed","Submitted","Graded"]],["priority","Priority","select",["Low","Medium","High"]],["grade","Grade"],["notes","Notes","textarea"]],
+  recruiting:[["company","Company"],["role","Role"],["deadline","Deadline","date"],["status","Status","select",["Interested","Applied","Networking","Interviewing","Rejected","Offer"]],["contact","Contact"],["followUp","Follow-up date","date"],["jobLink","Job/application link"],["notes","Notes","textarea"]],
+  interview:[["company","Company"],["role","Role"],["round","Round"],["date","Date","date"],["status","Status","select",["Pending","Completed","Rejected","Offer"]],["notes","Notes","textarea"]],
+  resume:[["name","Resume name"],["version","Version"],["focus","Focus"],["link","Resume link"],["status","Status","select",["Draft","Final","Submitted"]],["notes","Notes","textarea"]],
+  budget:[["date","Date","date"],["category","Category","select",["Income","Food","Rent","Transportation","Credit Card","School","Fun","Savings","Other"]],["type","Type","select",["Income","Expense"]],["amount","Amount","number"],["notes","Notes","textarea"]],
+  requirement:[["requirement","Requirement"],["category","Category"],["status","Status","select",["Not started","In progress","Completed"]],["notes","Notes","textarea"]],
+  bucket:[["item","Item"],["category","Category"],["status","Status","select",["Not started","In progress","Completed"]],["notes","Notes","textarea"]],
+  task:[["title","Task title"],["scope","List","select",["Daily","Weekly"]],["priority","Priority","select",["Low","Medium","High"]],["dueDate","Due date","date"],["status","Status","select",["Not started","Completed"]],["notes","Notes","textarea"]]
+};
+
+function openModal(type, item=null){
+  currentType=type; editingId=item?.id||null;
+  document.getElementById("modalTitle").textContent=editingId?"Edit Item":"Add Item";
+  document.getElementById("formFields").innerHTML=fieldTemplates[type].map(([key,label,inputType="text",options=[]])=>{
+    const value=item?.[key]??"";
+    if(inputType==="textarea") return `<label>${label}<textarea name="${key}" rows="2">${value}</textarea></label>`;
+    if(inputType==="classSelect"){
+      const classes=data.classes.map(c=>c.course);
+      return `<label>${label}<select name="${key}">${classes.map(c=>`<option value="${c}" ${value===c?"selected":""}>${c}</option>`).join("")}<option value="Unassigned" ${value==="Unassigned"?"selected":""}>Unassigned</option></select></label>`;
+    }
+    if(inputType==="select") return `<label>${label}<select name="${key}">${options.map(o=>`<option ${value===o?"selected":""}>${o}</option>`).join("")}</select></label>`;
+    return `<label>${label}<input name="${key}" type="${inputType}" value="${value}"></label>`;
+  }).join("");
+  document.getElementById("modal").classList.add("active");
+}
+function closeModal(){ document.getElementById("modal").classList.remove("active"); document.getElementById("modalForm").reset(); editingId=null; }
+// Close on backdrop click
+document.getElementById("modal").addEventListener("click",function(e){ if(e.target===this) closeModal(); });
+
+function getArrayName(type){
+  return type==="class"?"classes":type==="assignment"?"assignments":type==="task"?"tasks":
+    type==="quickLink"?"quickLinks":type==="interview"?"interviews":type==="resume"?"resumes":
+    type==="requirement"?"requirements":type;
+}
+function saveItem(e){
+  e.preventDefault();
+  const obj={}; for(const [k,v] of new FormData(e.target).entries()) obj[k]=v;
+  if(currentType==="budget") obj.amount=Number(obj.amount||0);
+  if(currentType==="class") obj.credits=Number(obj.credits||0);
+  const arr=getArrayName(currentType);
+
+  // Auto-trash completed assignments
+  if(currentType==="assignment" && ["Submitted","Graded","Completed"].includes(obj.status)){
+    const item=editingId?{...(data.assignments.find(x=>x.id===editingId)||{}),...obj}:{id:uid(),...obj};
+    data.assignmentTrash.push({...item,trashReason:"Marked done",trashedAt:new Date().toISOString()});
+    if(editingId) data.assignments=data.assignments.filter(x=>x.id!==editingId);
+    saveData(); closeModal(); renderAll(); return;
+  }
+  // Auto-trash completed tasks
+  if(currentType==="task" && obj.status==="Completed"){
+    const item=editingId?{...(data.tasks.find(x=>x.id===editingId)||{}),...obj}:{id:uid(),...obj};
+    data.taskTrash=data.taskTrash||[];
+    data.taskTrash.push({...item,trashReason:"Marked done",trashedAt:new Date().toISOString()});
+    if(editingId) data.tasks=data.tasks.filter(x=>x.id!==editingId);
+    saveData(); closeModal(); renderAll(); return;
+  }
+  // Auto-trash completed bucket items
+  if(currentType==="bucket" && obj.status==="Completed"){
+    const item=editingId?{...(data.bucket.find(x=>x.id===editingId)||{}),...obj}:{id:uid(),...obj};
+    data.bucketTrash=data.bucketTrash||[];
+    data.bucketTrash.push({...item,trashReason:"Marked done",trashedAt:new Date().toISOString()});
+    if(editingId) data.bucket=data.bucket.filter(x=>x.id!==editingId);
+    saveData(); closeModal(); renderAll(); return;
+  }
+  if(editingId) data[arr]=data[arr].map(x=>x.id===editingId?{...x,...obj}:x);
+  else data[arr].push({id:uid(),...obj});
+  saveData(); closeModal(); renderAll();
+}
+function editItem(type,id){ const arr=getArrayName(type); const item=data[arr].find(x=>x.id===id); openModal(type,item); }
+function deleteItem(arr,id){
+  if(arr==="assignments"){ if(confirm("Move to trash bin?")) moveAssignmentToTrash(id,"Deleted"); return; }
+  if(arr==="tasks"){ if(confirm("Move to trash bin?")) moveTaskToTrash(id,"Deleted"); return; }
+  if(arr==="bucket"){ if(confirm("Move to trash bin?")) moveBucketToTrash(id,"Deleted"); return; }
+  if(!confirm("Delete this item?")) return;
+  data[arr]=data[arr].filter(x=>x.id!==id); saveData(); renderAll();
+}
+
+// ── INIT ──
+document.getElementById("scriptTitle").style.display="";
+document.getElementById("pageTitle").style.display="none";
+renderAll();
+</script>
+</body>
+</html>
